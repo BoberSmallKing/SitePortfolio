@@ -1,0 +1,25 @@
+<section id="works" class="scroll-mt-20 px-5 py-16">
+  <div class="max-w-6xl mx-auto">
+    <h2 data-reveal class="text-center text-3xl sm:text-4xl font-extrabold mb-12">Some of My Featured Works</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {% for p in projects %}
+      <a href="{{ p.url }}" data-reveal class="group rounded-2xl border border-edge bg-card/60 p-4 hover:border-lemon/60 transition">
+        <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-edge to-night grid place-items-center">
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='img/works/' + p.image) }}" alt="{{ p.name }}"
+                 loading="lazy" class="absolute inset-0 w-full h-full object-cover"
+                 onerror="this.remove()">
+          {% endif %}
+          <span class="text-4xl font-black text-white/10">{{ p.name[:1] }}</span>
+          <span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 transition">
+            <span class="size-14 rounded-full bg-lemon text-ink grid place-items-center text-2xl">↗</span>
+          </span>
+        </div>
+        <p class="mt-4 text-xs font-semibold text-lemon">{{ p.tag }}</p>
+        <h3 class="text-xl font-bold">{{ p.name }}</h3>
+        <p class="text-sm text-muted mt-1">{{ p.desc }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

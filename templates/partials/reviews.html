@@ -1,0 +1,41 @@
+<section id="reviews" class="scroll-mt-20 py-16 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 mb-12">
+    <h2 data-reveal class="text-center text-3xl sm:text-4xl font-extrabold">Words from My Clients</h2>
+  </div>
+
+  <!-- Бегущая строка: два ряда в противоположных направлениях -->
+  <div class="marquee-wrapper group">
+    <!-- Верхний ряд: движется влево -->
+    <div class="marquee-track marquee-left">
+      <div class="marquee-content">
+        {% for t in testimonials %}
+          {% include "partials/review_card.html" %}
+        {% endfor %}
+        <!-- Дубликат для seamless loop -->
+        {% for t in testimonials %}
+          {% include "partials/review_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Нижний ряд: движется вправо, смещён для шахматного эффекта -->
+    <div class="marquee-track marquee-right mt-6">
+      <div class="marquee-content">
+        {% for t in testimonials|reverse %}
+          {% include "partials/review_card.html" %}
+        {% endfor %}
+        <!-- Дубликат -->
+        {% for t in testimonials|reverse %}
+          {% include "partials/review_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка -->
+  <div class="text-center mt-12">
+    <a href="#contact" data-reveal class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-ink font-semibold hover:bg-lemon transition">
+      Contact Now <span class="size-6 rounded-full bg-ink text-lemon grid place-items-center text-xs">↗</span>
+    </a>
+  </div>
+</section>

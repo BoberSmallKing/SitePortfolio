@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дилшад Халик — Webflow / Frontend Developer</title>
+  <meta name="description" content="Портфолио фронтенд-разработчика: быстрые, масштабируемые и SEO-дружелюбные сайты. 105+ проектов, 200+ отзывов.">
+  <link rel="canonical" href="https://example.com/">
+  <meta name="theme-color" content="#0a1626">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Дилшад Халик — Developer with Background in Coding">
+  <meta property="og:description" content="Портфолио: проекты, отзывы, контакт.">
+  <meta property="og:image" content="{{ url_for('static', filename='og.png', _external=True) }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Tailwind Play CDN (для прода — собери CLI, см. README ниже) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#0a1626', card: '#0e1e30', edge: '#1b2c40',
+            lemon: '#f4e409', ink: '#0a1626', muted: '#8b98a9',
+            brand: '#d6249f', ok: '#22c55e'
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+            twinkle: { '0%,100%': { opacity: .25 }, '50%': { opacity: 1 } }
+          },
+          animation: { float: 'float 6s ease-in-out infinite', twinkle: 'twinkle 3s ease-in-out infinite' }
+        }
+      }
+    }
+  </script>
+
+  <!-- JSON-LD: Person + WebSite (SEO/GEO-минимум, рендерится на сервере) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Дилшад Халик",
+    "jobTitle": "Frontend / Webflow Developer",
+    "url": "https://example.com/",
+    "sameAs": ["https://github.com/", "https://www.linkedin.com/"]
+  }
+  </script>
+</head>
+<body class="bg-night text-slate-100 font-sans antialiased selection:bg-lemon selection:text-ink">
+  {% include "partials/header.html" %}
+  <main>{% block content %}{% endblock %}</main>
+
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="{{ url_for('static', filename='js/particles.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/counters.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/reveal.js') }}"></script>
+</body>
+</html>

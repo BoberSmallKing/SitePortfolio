@@ -1,0 +1,12 @@
+<article class="shrink-0 w-80 rounded-2xl border border-edge bg-card/60 p-6 hover:border-lemon/40 transition">
+  <div class="flex items-center gap-3 mb-4">
+    <div class="size-10 rounded-full bg-gradient-to-br from-brand to-purple-600 grid place-items-center text-sm font-bold text-white">
+      {{ t.name[:1] }}
+    </div>
+    <div>
+      <p class="font-semibold leading-tight text-sm">{{ t.name }}</p>
+      <p class="text-xs text-muted">{{ t.company }}</p>
+    </div>
+  </div>
+  <p class="text-sm text-muted leading-relaxed">{{ t.text }}</p>
+</article>

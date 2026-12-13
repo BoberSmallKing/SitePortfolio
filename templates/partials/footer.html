@@ -1,0 +1,33 @@
+<footer id="contact" class="scroll-mt-20 border-t border-edge/60 px-5 py-16">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 data-reveal class="text-3xl sm:text-5xl font-extrabold leading-tight">
+        Let's build something<br><span class="text-lemon">that converts.</span>
+      </h2>
+      <p class="mt-4 text-muted max-w-sm">Открыт к проектам и коллаборациям. Напиши — отвечу в течение дня.</p>
+      <a href="mailto:hello@example.com" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-lemon text-ink font-semibold">
+        hello@example.com ↗
+      </a>
+    </div>
+
+    <form method="post" action="/api/contact" x-data="{sent:false}"
+          @submit.prevent="fetch('/api/contact',{method:'POST',body:new FormData($el)}).then(r=>r.ok&&(sent=true,$el.reset()))"
+          class="space-y-3">
+      <input name="name" placeholder="Имя" class="w-full rounded-xl bg-card border border-edge px-4 py-3 outline-none focus:border-lemon">
+      <input name="email" type="email" required placeholder="E-mail" class="w-full rounded-xl bg-card border border-edge px-4 py-3 outline-none focus:border-lemon">
+      <textarea name="message" required rows="4" placeholder="Пара слов о задаче" class="w-full rounded-xl bg-card border border-edge px-4 py-3 outline-none focus:border-lemon"></textarea>
+      <button class="w-full rounded-xl bg-white text-ink font-semibold py-3 hover:bg-lemon transition">Отправить</button>
+      <p x-show="sent" x-collapse class="text-ok text-sm">✓ Заявка отправлена!</p>
+    </form>
+  </div>
+
+  <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-edge/60 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+    <span>© {{ year }} Dilshad Khaliq</span>
+    <div class="flex gap-5">
+      <a href="#" class="hover:text-white">GitHub</a>
+      <a href="#" class="hover:text-white">LinkedIn</a>
+      <a href="#" class="hover:text-white">Telegram</a>
+    </div>
+    <span class="text-xs">Flask · Tailwind · Swiper · GSAP</span>
+  </div>
+</footer>

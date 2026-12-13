@@ -1,0 +1,6 @@
+[
+  {"name": "Codeflows", "tag": "Figma to Webflow", "desc": "Build custom checkout for eCommerce store", "url": "#", "image": "codeflows.jpg"},
+  {"name": "Daisy", "tag": "Figma to Webflow", "desc": "Property management landing with CMS", "url": "#", "image": "daisy.jpg"},
+  {"name": "Casaway Properties", "tag": "Figma to Webflow", "desc": "Realty hub with exclusive listings", "url": "#", "image": "casaway.jpg"},
+  {"name": "Nortrapp", "tag": "Custom Code", "desc": "Interactive product configurator", "url": "#", "image": "nortrapp.jpg"}
+]
